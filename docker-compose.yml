@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  fleet-frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:80"
+    environment:
+      # These will be available at build time via ARG
+      - VITE_API_URL=${VITE_API_URL:-http://localhost:8080}
+      - VITE_USE_MOCK_DATA=${VITE_USE_MOCK_DATA:-false}
+    container_name: fleet-tracking-ui
+    restart: unless-stopped
+    networks:
+      - fleet-network
+
+networks:
+  fleet-network:
+    driver: bridge
+

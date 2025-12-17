@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  height: 100vh;
+  width: 100vw;
+}
+
+/* Leaflet map styles */
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+  z-index: 1;
+  font-family: inherit;
+}
+
+/* Modern popup styling */
+.vehicle-popup .leaflet-popup-content-wrapper {
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  padding: 0;
+}
+
+.vehicle-popup .leaflet-popup-content {
+  margin: 0;
+  padding: 0;
+}
+
+.vehicle-popup .leaflet-popup-tip {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Vehicle arrow marker styles */
+.vehicle-arrow-marker {
+  background: transparent !important;
+  border: none !important;
+}
+
+.vehicle-arrow-marker:hover {
+  z-index: 1000 !important;
+  filter: brightness(1.1) !important;
+}
+
+/* Smooth marker transitions */
+.leaflet-marker-icon {
+  transition: transform 0.3s ease-out;
+}
+
+/* Selected marker animation */
+.vehicle-arrow-marker.selected {
+  animation: markerPulse 2s infinite;
+}
+
+@keyframes markerPulse {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)) drop-shadow(0 0 12px rgba(16, 185, 129, 0.6));
+  }
+  50% {
+    transform: scale(1.15);
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4)) drop-shadow(0 0 16px rgba(16, 185, 129, 0.8));
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Smooth transitions */
+* {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+/* Orange glow effects */
+.orange-glow {
+  box-shadow: 0 0 20px rgba(249, 115, 22, 0.4);
+}
+
+.orange-glow-strong {
+  box-shadow: 0 0 30px rgba(249, 115, 22, 0.6);
+}
+
+/* Global orange accent */
+::selection {
+  background-color: rgba(249, 115, 22, 0.3);
+  color: white;
+}
+
